@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YS Customs - Services Automobile Professionnels</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #0a0a0a;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            padding: 1rem 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff6b35, #f39c12);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(255, 107, 53, 0.3);
+        }
+
+        .hamburger {
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            z-index: 1001;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger span {
+            width: 28px;
+            height: 3px;
+            background: linear-gradient(45deg, #ff6b35, #f39c12);
+            margin: 4px 0;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(-45deg) translate(-6px, 7px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(45deg) translate(-6px, -7px);
+        }
+
+        .nav-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 350px;
+            height: 100vh;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            transition: right 0.4s ease;
+            padding-top: 100px;
+            box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-menu.active {
+            right: 0;
+        }
+
+        .nav-menu ul {
+            list-style: none;
+        }
+
+        .nav-menu ul li {
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid #444;
+            transition: all 0.3s ease;
+        }
+
+        .nav-menu ul li:hover {
+            background: rgba(255, 107, 53, 0.1);
+            border-left: 4px solid #ff6b35;
+        }
+
+        .nav-menu ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            display: block;
+        }
+
+        .nav-menu ul li a:hover {
+            color: #ff6b35;
+            transform: translateX(10px);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 80px;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(0,0,0,0.8) 0%, rgba(26,26,26,0.9) 100%),
+                        radial-gradient(circle at center, #ff6b35 0%, #1a1a1a 70%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,107,53,0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, #ff6b35, #f39c12, #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 10px rgba(255,107,53,0.5)); }
+            to { filter: drop-shadow(0 0 20px rgba(255,107,53,0.8)); }
+        }
+
+        .hero-content p {
+            font-size: 1.4rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+        }
+
+        .services h2 {
+            text-align: center;
+            margin-bottom: 4rem;
+            color: #fff;
+            font-size: 3rem;
+            background: linear-gradient(45deg, #ff6b35, #f39c12);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 2px solid #333;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,107,53,0.1), transparent);
+            transition: all 0.6s ease;
+        }
+
+        .service-card:hover::before {
+            left: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(255, 107, 53, 0.4);
+            border-color: #ff6b35;
+        }
+
+        .service-icon {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #ff6b35, #f39c12);
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            position: relative;
+        }
+
+        .service-card h3 {
+            color: #ff6b35;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card p {
+            color: #ccc;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        /* Page Sections */
+        .page-section {
+            display: none;
+            padding: 3rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            color: #fff;
+            min-height: calc(100vh - 80px);
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        .page-section h2 {
+            color: #ff6b35;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            background: linear-gradient(45deg, #ff6b35, #f39c12);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Coming Soon Sections */
+        .coming-soon {
+            background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+            padding: 4rem;
+            border-radius: 20px;
+            text-align: center;
+            border: 2px solid #333;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .coming-soon::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,107,53,0.1) 0%, transparent 70%);
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .coming-soon h3 {
+            color: #ff6b35;
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .coming-soon p {
+            font-size: 1.3rem;
+            color: #ccc;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Tinting Section */
+        .car-selection {
+            background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+            padding: 3rem;
+            border-radius: 20px;
+            margin-bottom: 3rem;
+            border: 2px solid #333;
+        }
+
+        .car-selection h3 {
+            color: #ff6b35;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: #ff6b35;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        select {
+            width: 100%;
+            padding: 1.2rem;
+            background: #1a1a1a;
+            color: #fff;
+            border: 2px solid #444;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #ff6b35;
+            box-shadow: 0 0 10px rgba(255, 107, 53, 0.3);
+        }
+
+        .car-display {
+            display: none;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            padding: 3rem;
+            border-radius: 20px;
+            text-align: center;
+            margin: 3rem 0;
+            border: 2px solid #333;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .car-display.active {
+            display: block;
+        }
+
+        .car-display h3 {
+            color: #ff6b35;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .car-image-container {
+            background: #333;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            min-height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .car-placeholder {
+            color: #666;
+            font-size: 1.2rem;
+        }
+
+        .price-estimate {
+            background: linear-gradient(135deg, #ff6b35 0%, #f39c12 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+            text-align: center;
+            font-size: 1.4rem;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.3);
+        }
+
+        /* Calendly Section */
+        .calendly-container {
+            margin-top: 3rem;
+            background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 2px solid #333;
+        }
+
+        .calendly-container h3 {
+            color: #ff6b35;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        .booking-form {
+            background: #1a1a1a;
+            padding: 3rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+        }
+
+        .booking-form h4 {
+            color: #ff6b35;
+            margin-bottom: 2rem;
+            font-size: 1.5rem;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-row input,
+        .form-row select {
+            flex: 1;
+            padding: 1rem;
+            background: #333;
+            border: 2px solid #444;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        .form-row input:focus,
+        .form-row select:focus {
+            border-color: #ff6b35;
+            outline: none;
+        }
+
+        .book-btn {
+            background: linear-gradient(135deg, #ff6b35 0%, #f39c12 100%);
+            color: white;
+            border: none;
+            padding: 1.5rem 3rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .book-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+            color: #ccc;
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top: 2px solid #333;
+            margin-top: 5rem;
+        }
+
+        footer h3 {
+            color: #ff6b35;
+            margin-bottom: 1rem;
+            font-size: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-container {
+                padding: 0 1rem;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-menu {
+                width: 100%;
+                right: -100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">YS CUSTOMS</div>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="#" onclick="showSection('home')">🏠 Accueil</a></li>
+                    <li><a href="#" onclick="showSection('ceramique')">✨ Céramique & Wax</a></li>
+                    <li><a href="#" onclick="showSection('wrap')">🎨 Wrap</a></li>
+                    <li><a href="#" onclick="showSection('tintage')">🚗 Tintage</a></li>
+                    <li><a href="#contact">📞 Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <!-- Home Section -->
+        <section id="home" class="page-section active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>YS CUSTOMS</h1>
+                    <p>Votre expert en tintage, wrapping et traitement céramique au Québec</p>
+                </div>
+            </div>
+
+            <div class="services">
+                <h2>Nos Services Premium</h2>
+                <div class="services-grid">
+                    <div class="service-card" onclick="showSection('ceramique')">
+                        <div class="service-icon">✨</div>
+                        <h3>Céramique & Wax</h3>
+                        <p>Protection ultime pour votre véhicule avec nos traitements céramique et cire de haute qualité professionnelle.</p>
+                    </div>
+
+                    <div class="service-card" onclick="showSection('wrap')">
+                        <div class="service-icon">🎨</div>
+                        <h3>Vehicle Wrapping</h3>
+                        <p>Transformation complète de votre véhicule avec nos wraps vinyle de qualité professionnelle et designs personnalisés.</p>
+                    </div>
+
+                    <div class="service-card" onclick="showSection('tintage')">
+                        <div class="service-icon">🚗</div>
+                        <h3>Tintage Professionnel</h3>
+                        <p>Tintage de fenêtres expert pour confort, sécurité, style et protection UV maximale.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ceramique Section -->
+        <section id="ceramique" class="page-section">
+            <h2>Céramique & Wax</h2>
+            <div class="coming-soon">
+                <h3>🚧 Service en Développement</h3>
+                <p>Notre section céramique et wax sera bientôt disponible avec tous les détails sur nos traitements de protection premium.</p>
+                <p style="color: #ff6b35; font-weight: bold;">Contactez-nous dès maintenant pour plus d'informations sur nos services de protection céramique révolutionnaires.</p>
+            </div>
+        </section>
+
+        <!-- Wrap Section -->
+        <section id="wrap" class="page-section">
+            <h2>Vehicle Wrapping</h2>
+            <div class="coming-soon">
+                <h3>🚧 Service en Développement</h3>
+                <p>Notre section wrap sera bientôt disponible avec notre gamme complète de solutions de wrapping véhicule personnalisées.</p>
+                <p style="color: #ff6b35; font-weight: bold;">Contactez-nous pour discuter de votre projet de transformation véhicule unique.</p>
+            </div>
+        </section>
+
+        <!-- Tinting Section -->
+        <section id="tintage" class="page-section">
+            <h2>Tintage de Fenêtres</h2>
+            
+            <div class="car-selection">
+                <h3>🚗 Sélectionnez votre véhicule</h3>
+                
+                <div class="form-group">
+                    <label for="car-make">Marque de votre véhicule:</label>
+                    <select id="car-make" onchange="updateModels()">
+                        <option value="">-- Choisir une marque --</option>
+                        <option value="toyota">Toyota</option>
+                        <option value="honda">Honda</option>
+                        <option value="nissan">Nissan</option>
+                        <option value="mazda">Mazda</option>
+                        <option value="hyundai">Hyundai</option>
+                        <option value="kia">Kia</option>
+                        <option value="ford">Ford</option>
+                        <option value="chevrolet">Chevrolet</option>
+                        <option value="gmc">GMC</option>
+                        <option value="dodge">Dodge</option>
+                        <option value="jeep">Jeep</option>
+                        <option value="ram">Ram</option>
+                        <option value="volkswagen">Volkswagen</option>
+                        <option value="audi">Audi</option>
+                        <option value="bmw">BMW</option>
+                        <option value="mercedes">Mercedes-Benz</option>
+                        <option value="lexus">Lexus</option>
+                        <option value="acura">Acura</option>
+                        <option value="infiniti">Infiniti</option>
+                        <option value="tesla">Tesla</option>
+                        <option value="subaru">Subaru</option>
+                        <option value="mitsubishi">Mitsubishi</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="car-model">Modèle de votre véhicule:</label>
+                    <select id="car-model" onchange="updatePrice()" disabled>
+                        <option value="">-- Choisir d'abord une marque --</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="car-display" class="car-display">
+                <h3 id="selected-car">Véhicule sélectionné</h3>
+                <div class="car-image-container">
+                    <div id="car-placeholder" class="car-placeholder">
+                        🚗 Image du véhicule apparaîtra ici
+                    </div>
+                </div>
+                <div id="price-estimate" class="price-estimate"></div>
+            </div>
+
+            <div class="calendly-container">
+                <h3>📅 Réserver votre rendez-vous</h3>
+                <p style="color: #ccc; margin-bottom: 2rem; font-size: 1.1rem;">
+                    Planifiez votre service de tintage avec notre équipe d'experts certifiés.
+                </p>
+                
+                <div class="booking-form">
+                    <h4>Informations de réservation</h4>
+                    <div class="form-row">
+                        <input type="date" id="appointment-date" min="">
+                        <select id="appointment-time">
+                            <option value="">Choisir l'heure</option>
+                            <option value="09:00">09:00 AM</option>
+                            <option value="10:00">10:00 AM</option>
+                            <option value="11:00">11:00 AM</option>
+                            <option value="13:00">01:00 PM</option>
+                            <option value="14:00">02:00 PM</option>
+                            <option value="15:00">03:00 PM</option>
+                            <option value="16:00">04:00 PM</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <input type="text" placeholder="Votre nom complet" id="customer-name">
+                        <input type="tel" placeholder="Votre numéro de téléphone" id="customer-phone">
+                    </div>
+                    <button class="book-btn" onclick="bookAppointment()">
+                        📅 Confirmer le Rendez-vous
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <h3>YS CUSTOMS</h3>
+        <p>🚗 Votre expert en services automobile premium au Québec</p>
+        <p>📧 info@yscustoms.ca | 📞 (514) 555-0123</p>
+        <p>📍 Montréal, Québec, Canada</p>
+        <p style="margin-top: 2rem; color: #666;">© 2024 YS Customs. Tous droits réservés.</p>
+    </footer>
+
+    <script>
+        // Base de données des modèles de voitures populaires au Québec
+        const carModels = {
+            toyota: [
+                { name: 'Corolla', type: 'compact' },
+                { name: 'Camry', type: 'berline' },
+                { name: 'Prius', type: 'compact' },
+                { name: 'RAV4', type: 'suv' },
+                { name: 'Highlander', type: 'suv' },
+                { name: 'Sienna', type: 'wagon' },
+                { name: 'Tacoma', type: 'suv' },
+                { name: 'Tundra', type: 'suv' },
+                { name: 'Venza', type: 'suv' }
+            ],
+            honda: [
+                { name: 'Civic', type: 'compact' },
+                { name: 'Accord', type: 'berline' },
+                { name: 'Insight', type: 'compact' },
+                { name: 'CR-V', type: 'suv' },
+                { name: 'Pilot', type: 'suv' },
+                { name: 'Odyssey', type: 'wagon' },
+                { name: 'HR-V', type: 'suv' },
+                { name: 'Passport', type: 'suv' },
+                { name: 'Ridgeline', type: 'suv' }
+            ],
+            nissan: [
+                { name: 'Sentra', type: 'compact' },
+                { name: 'Altima', type: 'berline' },
+                { name: 'Versa', type: 'compact' },
+                { name: 'Rogue', type: 'suv' },
+                { name: 'Murano', type: 'suv' },
+                { name: 'Pathfinder', type: 'suv' },
+                { name: 'Kicks', type: 'suv' },
+                { name: 'Armada', type: 'suv' },
+                { name: 'Frontier', type: 'suv' }
+            ],
+            mazda: [
+                { name: 'Mazda3', type: 'compact' },
+                { name: 'Mazda6', type: 'berline' },
+                { name: 'CX-3', type: 'suv' },
+                { name: 'CX-5', type: 'suv' },
+                { name: 'CX-9', type: 'suv' },
+                { name: 'MX-5', type: 'compact' },
+                { name: 'CX-30', type: 'suv' }
+            ],
+            hyundai: [
+                { name: 'Elantra', type: 'compact' },
+                { name: 'Sonata', type: 'berline' },
+                { name: 'Accent', type: 'compact' },
+                { name: 'Tucson', type: 'suv' },
+                { name: 'Santa Fe', type: 'suv' },
+                { name: 'Kona', type: 'suv' },
+                { name: 'Palisade', type: 'suv' },
+                { name: 'Venue', type: 'suv' }
+            ],
+            kia: [
+                { name: 'Rio', type: 'compact' },
+                { name: 'Forte', type: 'compact' },
+                { name: 'Optima', type: 'berline' },
+                { name: 'Soul', type: 'compact' },
+                { name: 'Sportage', type: 'suv' },
+                { name: 'Sorento', type: 'suv' },
+                { name: 'Telluride', type: 'suv' },
+                { name: 'Seltos', type: 'suv' }
+            ],
+            ford: [
+                { name: 'Fiesta', type: 'compact' },
+                { name: 'Focus', type: 'compact' },
+                { name: 'Fusion', type: 'berline' },
+                { name: 'Escape', type: 'suv' },
+                { name: 'Explorer', type: 'suv' },
+                { name: 'F-150', type: 'suv' },
+                { name: 'Edge', type: 'suv' },
+                { name: 'Expedition', type: 'suv' },
+                { name: 'Bronco', type: 'suv' }
+            ],
+            chevrolet: [
+                { name: 'Spark', type: 'compact' },
+                { name: 'Cruze', type: 'compact' },
+                { name: 'Malibu', type: 'berline' },
+                { name: 'Equinox', type: 'suv' },
+                { name: 'Traverse', type: 'suv' },
+                { name: 'Silverado', type: 'suv' },
+                { name: 'Tahoe', type: 'suv' },
+                { name: 'Suburban', type: 'suv' },
+                { name: 'Trax', type: 'suv' }
+            ],
+            gmc: [
+                { name: 'Sierra', type: 'suv' },
+                { name: 'Terrain', type: 'suv' },
+                { name: 'Acadia', type: 'suv' },
+                { name: 'Yukon', type: 'suv' },
+                { name: 'Canyon', type: 'suv' }
+            ],
+            dodge: [
+                { name: 'Charger', type: 'berline' },
+                { name: 'Challenger', type: 'berline' },
+                { name: 'Durango', type: 'suv' },
+                { name: 'Journey', type: 'suv' }
+            ],
+            jeep: [
+                { name: 'Compass', type: 'suv' },
+                { name: 'Cherokee', type: 'suv' },
+                { name: 'Grand Cherokee', type: 'suv' },
+                { name: 'Wrangler', type: 'suv' },
+                { name: 'Gladiator', type: 'suv' },
+                { name: 'Renegade', type: 'suv' }
+            ],
+            ram: [
+                { name: '1500', type: 'suv' },
+                { name: '2500', type: 'suv' },
+                { name: '3500', type: 'suv' },
+                { name: 'ProMaster', type: 'wagon' }
+            ],
+            volkswagen: [
+                { name: 'Golf', type: 'compact' },
+                { name: 'Jetta', type: 'compact' },
+                { name: 'Passat', type: 'berline' },
+                { name: 'Tiguan', type: 'suv' },
+                { name: 'Atlas', type: 'suv' },
+                { name: 'Arteon', type: 'berline' }
+            ],
+            audi: [
+                { name: 'A3', type: 'compact' },
+                { name: 'A4', type: 'berline' },
+                { name: 'A6', type: 'berline' },
+                { name: 'Q3', type: 'suv' },
+                { name: 'Q5', type: 'suv' },
+                { name: 'Q7', type: 'suv' },
+                { name: 'Q8', type: 'suv' }
+            ],
+            bmw: [
+                { name: '3 Series', type: 'berline' },
+                { name: '5 Series', type: 'berline' },
+                { name: 'X1', type: 'suv' },
+                { name: 'X3', type: 'suv' },
+                { name: 'X5', type: 'suv' },
+                { name: 'X7', type: 'suv' }
+            ],
+            mercedes: [
+                { name: 'C-Class', type: 'berline' },
+                { name: 'E-Class', type: 'berline' },
+                { name: 'GLA', type: 'suv' },
+                { name: 'GLC', type: 'suv' },
+                { name: 'GLE', type: 'suv' },
+                { name: 'GLS', type: 'suv' }
+            ],
+            tesla: [
+                { name: 'Model 3', type: 'berline' },
+                { name: 'Model S', type: 'berline' },
+                { name: 'Model Y', type: 'suv' },
+                { name: 'Model X', type: 'suv' }
+            ],
+            lexus: [
+                { name: 'ES', type: 'berline' },
+                { name: 'IS', type: 'berline' },
+                { name: 'NX', type: 'suv' },
+                { name: 'RX', type: 'suv' },
+                { name: 'GX', type: 'suv' },
+                { name: 'LX', type: 'suv' }
+            ],
+            acura: [
+                { name: 'ILX', type: 'compact' },
+                { name: 'TLX', type: 'berline' },
+                { name: 'RDX', type: 'suv' },
+                { name: 'MDX', type: 'suv' }
+            ],
+            infiniti: [
+                { name: 'Q50', type: 'berline' },
+                { name: 'Q60', type: 'berline' },
+                { name: 'QX50', type: 'suv' },
+                { name: 'QX60', type: 'suv' },
+                { name: 'QX80', type: 'suv' }
+            ],
+            subaru: [
+                { name: 'Impreza', type: 'compact' },
+                { name: 'Legacy', type: 'berline' },
+                { name: 'Outback', type: 'wagon' },
+                { name: 'Forester', type: 'suv' },
+                { name: 'Ascent', type: 'suv' },
+                { name: 'Crosstrek', type: 'suv' }
+            ],
+            mitsubishi: [
+                { name: 'Mirage', type: 'compact' },
+                { name: 'Outlander', type: 'suv' },
+                { name: 'Eclipse Cross', type: 'suv' },
+                { name: 'Outlander Sport', type: 'suv' }
+            ]
+        };
+
+        // Tarification selon le type de véhicule
+        const pricing = {
+            compact: 200,
+            berline: 200,
+            wagon: 240,
+            suv: 250
+        };
+
+        const typeLabels = {
+            compact: 'Compacte',
+            berline: 'Berline',
+            wagon: 'Wagon',
+            suv: 'VUS/SUV'
+        };
+
+        function toggleMenu() {
+            const hamburger = document.querySelector('.hamburger');
+            const navMenu = document.querySelector('.nav-menu');
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        }
+
+        function showSection(sectionId) {
+            // Masquer toutes les sections
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            // Afficher la section sélectionnée
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Fermer le menu mobile
+            const hamburger = document.querySelector('.hamburger');
+            const navMenu = document.querySelector('.nav-menu');
+            hamburger.classList.remove('active');
+            navMenu.classList.remove('active');
+            
+            // Scroll vers le haut
+            window.scrollTo(0, 0);
+        }
+
+        function updateModels() {
+            const makeSelect = document.getElementById('car-make');
+            const modelSelect = document.getElementById('car-model');
+            const selectedMake = makeSelect.value;
+            
+            // Vider les modèles précédents
+            modelSelect.innerHTML = '<option value="">-- Choisir un modèle --</option>';
+            
+            if (selectedMake && carModels[selectedMake]) {
+                modelSelect.disabled = false;
+                carModels[selectedMake].forEach(model => {
+                    const option = document.createElement('option');
+                    option.value = JSON.stringify(model);
+                    option.textContent = model.name;
+                    modelSelect.appendChild(option);
+                });
+            } else {
+                modelSelect.disabled = true;
+                modelSelect.innerHTML = '<option value="">-- Choisir d\'abord une marque --</option>';
+            }
+            
+            // Masquer l'affichage de la voiture
+            document.getElementById('car-display').classList.remove('active');
+        }
+
+        function updatePrice() {
+            const makeSelect = document.getElementById('car-make');
+            const modelSelect = document.getElementById('car-model');
+            const carDisplay = document.getElementById('car-display');
+            const selectedCarElement = document.getElementById('selected-car');
+            const carPlaceholder = document.getElementById('car-placeholder');
+            const priceEstimate = document.getElementById('price-estimate');
+            
+            if (modelSelect.value) {
+                const selectedModel = JSON.parse(modelSelect.value);
+                const make = makeSelect.value;
+                const makeName = makeSelect.options[makeSelect.selectedIndex].text;
+                
+                // Afficher les informations de la voiture
+                selectedCarElement.textContent = `${makeName} ${selectedModel.name}`;
+                
+                // Simuler une image de voiture
+                carPlaceholder.innerHTML = `
+                    <div style="font-size: 4rem; color: #ff6b35;">🚗</div>
+                    <div style="margin-top: 1rem; color: #ccc;">
+                        ${makeName} ${selectedModel.name}
+                    </div>
+                `;
+                
+                // Calculer et afficher le prix
+                const price = pricing[selectedModel.type];
+                priceEstimate.innerHTML = `
+                    <div style="font-size: 1.6rem; margin-bottom: 1rem;">
+                        💰 Estimation: <strong>${price}$</strong>
+                    </div>
+                    <div style="font-size: 1.2rem; opacity: 0.9;">
+                        Catégorie: ${typeLabels[selectedModel.type]}
+                    </div>
+                    <div style="font-size: 1rem; margin-top: 1rem; opacity: 0.8;">
+                        Prix final selon options choisies
+                    </div>
+                `;
+                
+                // Afficher la section de la voiture
+                carDisplay.classList.add('active');
+            }
+        }
+
+        function bookAppointment() {
+            const date = document.getElementById('appointment-date').value;
+            const time = document.getElementById('appointment-time').value;
+            const name = document.getElementById('customer-name').value;
+            const phone = document.getElementById('customer-phone').value;
+            
+            if (!date) {
+                alert('❌ Veuillez sélectionner une date.');
+                return;
+            }
+            
+            if (!time) {
+                alert('❌ Veuillez sélectionner une heure.');
+                return;
+            }
+            
+            if (!name.trim()) {
+                alert('❌ Veuillez entrer votre nom.');
+                return;
+            }
+            
+            if (!phone.trim()) {
+                alert('❌ Veuillez entrer votre numéro de téléphone.');
+                return;
+            }
+            
+            // Simuler la confirmation de rendez-vous
+            alert(`✅ Rendez-vous confirmé!
+
+📅 Date: ${date}
+🕐 Heure: ${time}
+👤 Nom: ${name}
+📞 Téléphone: ${phone}
+
+Nous vous contacterons sous peu pour confirmer tous les détails de votre service de tintage.
+
+Merci de choisir YS Customs! 🚗✨`);
+            
+            // Réinitialiser le formulaire
+            document.getElementById('appointment-date').value = '';
+            document.getElementById('appointment-time').value = '';
+            document.getElementById('customer-name').value = '';
+            document.getElementById('customer-phone').value = '';
+        }
+
+        // Fermer le menu mobile en cliquant à l'extérieur
+        document.addEventListener('click', function(event) {
+            const navMenu = document.querySelector('.nav-menu');
+            const hamburger = document.querySelector('.hamburger');
+            
+            if (!navMenu.contains(event.target) && !hamburger.contains(event.target)) {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            }
+        });
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            // Définir la date minimum à aujourd'hui
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('appointment-date').setAttribute('min', today);
+            
+            console.log('✅ YS Customs website loaded successfully!');
+        });
+    </script>
+</body>
+</html> 
